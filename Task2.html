@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Client Lead Management System</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f7fc;
+      padding:20px;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+    }
+
+    .lead-form{
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom:25px;
+    }
+
+    .lead-form h2{
+      margin-bottom:15px;
+      color:#444;
+    }
+
+    .lead-form input,
+    .lead-form select,
+    .lead-form textarea{
+      width:100%;
+      padding:10px;
+      margin:10px 0;
+      border:1px solid #ccc;
+      border-radius:5px;
+    }
+
+    .lead-form button{
+      background:#007bff;
+      color:white;
+      border:none;
+      padding:12px 18px;
+      border-radius:5px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    .lead-form button:hover{
+      background:#0056b3;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:white;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    table th,
+    table td{
+      padding:15px;
+      text-align:left;
+      border-bottom:1px solid #ddd;
+    }
+
+    table th{
+      background:#007bff;
+      color:white;
+    }
+
+    .status{
+      padding:6px 10px;
+      border-radius:20px;
+      color:white;
+      font-size:14px;
+    }
+
+    .new{
+      background:orange;
+    }
+
+    .contacted{
+      background:green;
+    }
+
+    .converted{
+      background:purple;
+    }
+
+    .action-btn{
+      padding:7px 12px;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      color:white;
+    }
+
+    .delete-btn{
+      background:red;
+    }
+
+    .delete-btn:hover{
+      background:darkred;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Client Lead Management System</h1>
+
+    <!-- Lead Form -->
+    <div class="lead-form">
+      <h2>Add New Lead</h2>
+
+      <input type="text" id="name" placeholder="Client Name">
+
+      <input type="email" id="email" placeholder="Client Email">
+
+      <input type="text" id="source" placeholder="Lead Source">
+
+      <select id="status">
+        <option value="new">New</option>
+        <option value="contacted">Contacted</option>
+        <option value="converted">Converted</option>
+      </select>
+
+      <textarea id="notes" rows="4" placeholder="Notes & Follow-ups"></textarea>
+
+      <button onclick="addLead()">Add Lead</button>
+    </div>
+
+    <!-- Lead Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Source</th>
+          <th>Status</th>
+          <th>Notes</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="leadTable">
+      </tbody>
+    </table>
+
+  </div>
+
+  <script>
+
+    let leads = [];
+
+    function addLead(){
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const source = document.getElementById("source").value;
+      const status = document.getElementById("status").value;
+      const notes = document.getElementById("notes").value;
+
+      if(name === "" || email === ""){
+        alert("Please fill required fields");
+        return;
+      }
+
+      const lead = {
+        name,
+        email,
+        source,
+        status,
+        notes
+      };
+
+      leads.push(lead);
+
+      displayLeads();
+
+      document.getElementById("name").value = "";
+      document.getElementById("email").value = "";
+      document.getElementById("source").value = "";
+      document.getElementById("notes").value = "";
+    }
+
+    function displayLeads(){
+
+      const table = document.getElementById("leadTable");
+
+      table.innerHTML = "";
+
+      leads.forEach((lead,index)=>{
+
+        table.innerHTML += `
+          <tr>
+            <td>${lead.name}</td>
+            <td>${lead.email}</td>
+            <td>${lead.source}</td>
+
+            <td>
+              <span class="status ${lead.status}">
+                ${lead.status}
+              </span>
+            </td>
+
+            <td>${lead.notes}</td>
+
+            <td>
+              <button class="action-btn delete-btn"
+              onclick="deleteLead(${index})">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+    }
+
+    function deleteLead(index){
+      leads.splice(index,1);
+      displayLeads();
+    }
+
+  </script>
+
+</body>
+</html>
